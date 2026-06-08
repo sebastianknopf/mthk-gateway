@@ -208,3 +208,7 @@ pip-selfcheck.json
 
 # Project Specific
 src/mthk/version.py
+
+demo/certificate.crt
+demo/certificate.key
+demo/chain.pem

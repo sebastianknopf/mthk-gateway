@@ -9,7 +9,8 @@ readme = "README.md"
 requires-python = ">=3.12"
 dynamic = ["version"]
 dependencies = [
-    "requests"
+    "fastapi",
+    "httpx"
 ]
 
 [project.scripts]
