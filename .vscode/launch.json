@@ -12,6 +12,20 @@
             "console": "integratedTerminal",
             "cwd": "${workspaceFolder}",
             "python": "${workspaceFolder}/venv/Scripts/python.exe"
+        },
+        {
+            "name": "pydb: server",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/demo/server.py",
+            "args": [
+                "${input:resourceName}",
+                "${input:host}",
+                "${input:port}"
+            ],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/venv/Scripts/python.exe"
         }
     ],
     "inputs": [
@@ -19,6 +33,23 @@
             "id": "subscriptionId",
             "type": "promptString",
             "description": "Subscription ID"
+        },
+        {
+            "id": "resourceName",
+            "type": "promptString",
+            "description": "Resource Name like /test/demo"
+        },
+        {
+            "id": "host",
+            "type": "promptString",
+            "description": "Server Host Name",
+            "default": "0.0.0.0"
+        },
+        {
+            "id": "port",
+            "type": "promptString",
+            "description": "Server Port",
+            "default": "8901"
         }
     ]
 }
