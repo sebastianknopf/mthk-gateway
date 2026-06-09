@@ -1,3 +1,5 @@
+import zlib
+
 from collections.abc import AsyncIterator
 from typing import Awaitable, Callable
 
@@ -21,3 +23,19 @@ class RequestStream:
 
             if not message.get("more_body", False):
                 break
+
+class GzipRequestStream(RequestStream):
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        decompressor = zlib.decompressobj(16 + zlib.MAX_WBITS)
+
+        async for chunk in super().__aiter__():
+            data = decompressor.decompress(chunk)
+
+            if data:
+                yield data
+
+        tail = decompressor.flush()
+
+        if tail:
+            yield tail

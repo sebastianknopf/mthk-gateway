@@ -3,7 +3,7 @@ import uvicorn
 from typing import Any
 from collections.abc import Awaitable, Callable
 
-from mthk.request import RequestStream
+from mthk.request import RequestStream, GzipRequestStream
 
 
 Handler = Callable[[RequestStream], Awaitable[None]]
@@ -34,6 +34,11 @@ class Server:
             return
 
         path: str = scope["path"]
+        headers: dict = {
+            name.decode().lower(): value.decode()
+            for name, value in scope["headers"]
+        }
+
         handler: Handler = self._resources.get(path)
 
         if handler is None:
@@ -41,7 +46,10 @@ class Server:
             return
         
         try:
-            stream: RequestStream = RequestStream(receive)
+            if headers.get("content-encoding") == "gzip":
+                stream: GzipRequestStream = GzipRequestStream(receive)
+            else:
+                stream: RequestStream = RequestStream(receive)
 
             await handler(stream)
             await self._respond(send, 200)
